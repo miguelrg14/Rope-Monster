@@ -62,6 +62,9 @@ jobs:
       - name: Run tests
         id: tests
         uses: game-ci/unity-test-runner@v4
+        env:
+          # Lets the action read the game-ci CLI release without hitting GitHub's anonymous rate limit (403)
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           projectPath: ${{ env.PROJECT_PATH }}
           testMode: all

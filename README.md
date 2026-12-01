@@ -142,3 +142,15 @@ This licence only covers my part of the project: the menu code, tests and CI are
 MIT, and the music and sound effects are under CC BY 4.0. The gameplay code and the art
 belong to my teammates and all rights are reserved. See [LICENSE](LICENSE) for the
 details.
+
+
+## Publishing to itch.io
+
+`.github/workflows/publish-itch.yml` uploads the game to itch.io with [butler](https://itch.io/docs/butler/) every time a release is published (or by hand from **Actions > Publish to itch.io**). Every file of the release goes to its channel (web build -> `html5`, Windows -> `windows`, Linux -> `linux`, APK -> `android`).
+
+One-time setup in **Settings > Secrets and variables > Actions**:
+
+- Secret `BUTLER_API_KEY`: an API key from https://itch.io/user/settings/api-keys
+- Variable `ITCH_GAME`: the itch.io page as `user/game`, e.g. `miguel-rg14/rope-monster`
+
+The web build uses the full-window template in `Assets/WebGLTemplates/FullWindow`, so it fills the itch.io frame or the browser window at any size.

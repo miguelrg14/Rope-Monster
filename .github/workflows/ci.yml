@@ -137,6 +137,64 @@ jobs:
           path: build/WebGL/RopeMonster
           if-no-files-found: error
 
+  build-windows:
+    name: Build Windows
+    needs: build-webgl # one Unity activation at a time
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+
+      - uses: actions/checkout@v4
+
+      - name: List Git LFS objects
+        run: git lfs ls-files -l | cut -d' ' -f1 | sort > .lfs-assets-id
+
+      - name: Cache Git LFS objects
+        uses: actions/cache@v4
+        with:
+          path: .git/lfs
+          key: lfs-${{ hashFiles('.lfs-assets-id') }}
+          restore-keys: lfs-
+
+      - name: Pull Git LFS objects
+        run: git lfs pull
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.PROJECT_PATH }}/Library
+          key: library-windows-${{ hashFiles('RopeMonster/Packages/packages-lock.json', 'RopeMonster/ProjectSettings/ProjectVersion.txt') }}-${{ github.sha }}
+          restore-keys: |
+            library-windows-${{ hashFiles('RopeMonster/Packages/packages-lock.json', 'RopeMonster/ProjectSettings/ProjectVersion.txt') }}-
+            library-windows-
+
+      - name: Build
+        uses: game-ci/unity-builder@v4
+        with:
+          projectPath: ${{ env.PROJECT_PATH }}
+          targetPlatform: StandaloneWindows64
+          buildName: RopeMonster
+          buildsPath: build
+          versioning: None
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: RopeMonster-Windows
+          path: |
+            build/StandaloneWindows64
+            !build/StandaloneWindows64/*_BurstDebugInformation_DoNotShip
+            !build/StandaloneWindows64/*_BackUpThisFolder_ButDontShipItWithYourGame
+          if-no-files-found: error
+
   e2e:
     name: Browser smoke test
     needs: build-webgl

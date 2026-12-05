@@ -136,7 +136,8 @@ npx playwright test
 
 - **`ci.yml`** runs on every push and pull request. It runs the EditMode and PlayMode
   tests with [GameCI](https://game.ci), builds WebGL, plays the build in headless
-  Chromium and, on `main`, deploys it to GitHub Pages.
+  Chromium and, on `main`, deploys it to GitHub Pages. It also builds the Windows
+  version and keeps it as a downloadable artifact (`RopeMonster-Windows`).
 - **`release.yml`** runs when a `v*` tag is pushed. It builds the Android APK, a
   Windows zip and a WebGL zip and attaches them to a GitHub release.
 

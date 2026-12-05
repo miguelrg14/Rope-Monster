@@ -41,14 +41,27 @@ jobs:
         id: version
         run: echo "number=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
-      - name: Cache Unity Library
-        uses: actions/cache@v4
-        with:
-          path: ${{ env.PROJECT_PATH }}/Library
-          key: library-release-${{ matrix.targetPlatform }}-${{ github.sha }}
-          restore-keys: library-release-${{ matrix.targetPlatform }}-
-
       - name: Build
+        id: build
+        continue-on-error: true
+        uses: game-ci/unity-builder@v4
+        with:
+          projectPath: ${{ env.PROJECT_PATH }}
+          targetPlatform: ${{ matrix.targetPlatform }}
+          buildName: RopeMonster
+          buildsPath: build
+          versioning: Custom
+          version: ${{ steps.version.outputs.number }}
+          androidExportType: androidPackage
+          androidVersionCode: ${{ github.run_number }}
+
+      # The editor is sometimes killed while starting (exit code 137); one retry is usually enough.
+      - name: Wait before retrying
+        if: steps.build.outcome == 'failure'
+        run: sleep 90
+
+      - name: Build (retry)
+        if: steps.build.outcome == 'failure'
         uses: game-ci/unity-builder@v4
         with:
           projectPath: ${{ env.PROJECT_PATH }}

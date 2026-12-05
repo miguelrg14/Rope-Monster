@@ -116,10 +116,10 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ env.PROJECT_PATH }}/Library
-          key: library-webgl-${{ hashFiles('RopeMonster/Packages/packages-lock.json', 'RopeMonster/ProjectSettings/ProjectVersion.txt') }}-${{ github.sha }}
+          key: library-webgl-v2-${{ hashFiles('RopeMonster/Packages/packages-lock.json', 'RopeMonster/ProjectSettings/ProjectVersion.txt') }}-${{ github.sha }}
           restore-keys: |
-            library-webgl-${{ hashFiles('RopeMonster/Packages/packages-lock.json', 'RopeMonster/ProjectSettings/ProjectVersion.txt') }}-
-            library-webgl-
+            library-webgl-v2-${{ hashFiles('RopeMonster/Packages/packages-lock.json', 'RopeMonster/ProjectSettings/ProjectVersion.txt') }}-
+            library-webgl-v2-
 
       - name: Build
         uses: game-ci/unity-builder@v4

@@ -69,5 +69,13 @@ test('the WebGL build boots, shows the main menu and loads a level', async ({ pa
   const level = await canvas.screenshot({ path: path.join(SCREENSHOTS, 'level-1.png') });
   expect(distinctColours(level), 'level should render').toBeGreaterThan(40);
 
+  // On a landscape (desktop) window the canvas must keep the portrait 9:16 ratio.
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.waitForTimeout(1000);
+  const box = await canvas.boundingBox();
+  expect(box.height).toBeCloseTo(720, 0);
+  expect(box.width / box.height).toBeCloseTo(9 / 16, 2);
+  await canvas.screenshot({ path: path.join(SCREENSHOTS, 'level-1-desktop.png') });
+
   expect(errors, errors.join('\n')).toEqual([]);
 });

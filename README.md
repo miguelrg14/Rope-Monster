@@ -12,7 +12,7 @@ friend hanging from a rope: dodge traps and enemies, collect coins and keep clim
 before the acid catches you.
 
 - **Play in the browser:** https://miguelrg14.github.io/Rope-Monster/
-- **Android APK:** [Releases](https://github.com/miguelrg14/Rope-Monster/releases)
+- **Android APK and Windows build:** [Releases](https://github.com/miguelrg14/Rope-Monster/releases)
 - **itch.io page:** https://martinx902.itch.io/rope-monster
 
 <br clear="right">
@@ -83,6 +83,10 @@ git clone https://github.com/miguelrg14/Rope-Monster.git
   adds click sounds to every button through the `UI` group: the purchase button plays
   "Buy" and the wardrobe plays "Equip skin". The saved volumes are applied in `Start`,
   because `AudioMixer.SetFloat` is ignored during `Awake`.
+- **Portrait on every screen.** The level camera keeps a fixed width, so a landscape
+  window would zoom in. Desktop builds open in a 9:16 window sized to the monitor
+  (`PortraitDisplay`, which also overrides the resolution Windows remembers), and the
+  web template shows the game as a centred 9:16 column on wide screens.
 - **Level select.** `LevelSelectLoader` checks the index and that the scene is in the
   build before loading it.
 
@@ -133,8 +137,8 @@ npx playwright test
 - **`ci.yml`** runs on every push and pull request. It runs the EditMode and PlayMode
   tests with [GameCI](https://game.ci), builds WebGL, plays the build in headless
   Chromium and, on `main`, deploys it to GitHub Pages.
-- **`release.yml`** runs when a `v*` tag is pushed. It builds the Android APK and a
-  WebGL zip and attaches both to a GitHub release.
+- **`release.yml`** runs when a `v*` tag is pushed. It builds the Android APK, a
+  Windows zip and a WebGL zip and attaches them to a GitHub release.
 
 ## License
 

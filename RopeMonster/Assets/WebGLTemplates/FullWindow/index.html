@@ -8,7 +8,11 @@
       /* Full-window player: fills the browser window or the itch.io / GitHub Pages frame and follows its size
          (Unity's default template uses a fixed 960x600 box that gets cut off in small frames). */
       html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #11131b; }
-      #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #11131b; outline: none; }
+      /* The game is portrait (9:16): on wide screens the canvas becomes a centred 9:16 column so the levels
+         keep their framing; on phones (narrower than 9:16) it still fills the whole screen. */
+      #unity-canvas { position: fixed; top: 0; left: 50%; transform: translateX(-50%); display: block;
+                      height: 100vh; height: 100dvh; width: min(100vw, calc(100vh * 9 / 16));
+                      width: min(100vw, calc(100dvh * 9 / 16)); background: #11131b; outline: none; }
       #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
                  gap: 18px; font: 600 28px/1.2 system-ui, sans-serif; color: #fff; }
       #bar { width: min(360px, 70vw); height: 6px; border-radius: 3px; background: #202432; overflow: hidden; }

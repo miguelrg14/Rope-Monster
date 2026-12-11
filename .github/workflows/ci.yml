@@ -66,6 +66,8 @@ jobs:
           # Lets the action read the game-ci CLI release without hitting GitHub's anonymous rate limit (403)
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          # GameCI publishes Unity 6000.7 images only as image version 4 (default is 3)
+          containerRegistryImageVersion: "4"
           projectPath: ${{ env.PROJECT_PATH }}
           testMode: all
           artifactsPath: test-results
@@ -117,6 +119,8 @@ jobs:
         continue-on-error: true
         uses: game-ci/unity-builder@v4
         with:
+          # GameCI publishes Unity 6000.7 images only as image version 4 (default is 3)
+          containerRegistryImageVersion: "4"
           projectPath: ${{ env.PROJECT_PATH }}
           targetPlatform: WebGL
           buildName: RopeMonster
@@ -132,6 +136,8 @@ jobs:
         if: steps.build.outcome == 'failure'
         uses: game-ci/unity-builder@v4
         with:
+          # GameCI publishes Unity 6000.7 images only as image version 4 (default is 3)
+          containerRegistryImageVersion: "4"
           projectPath: ${{ env.PROJECT_PATH }}
           targetPlatform: WebGL
           buildName: RopeMonster
@@ -180,6 +186,8 @@ jobs:
         continue-on-error: true
         uses: game-ci/unity-builder@v4
         with:
+          # GameCI publishes Unity 6000.7 images only as image version 4 (default is 3)
+          containerRegistryImageVersion: "4"
           projectPath: ${{ env.PROJECT_PATH }}
           targetPlatform: StandaloneWindows64
           buildName: RopeMonster
@@ -195,6 +203,8 @@ jobs:
         if: steps.build.outcome == 'failure'
         uses: game-ci/unity-builder@v4
         with:
+          # GameCI publishes Unity 6000.7 images only as image version 4 (default is 3)
+          containerRegistryImageVersion: "4"
           projectPath: ${{ env.PROJECT_PATH }}
           targetPlatform: StandaloneWindows64
           buildName: RopeMonster

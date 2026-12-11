@@ -46,6 +46,8 @@ jobs:
         continue-on-error: true
         uses: game-ci/unity-builder@v4
         with:
+          # GameCI publishes Unity 6000.7 images only as image version 4 (default is 3)
+          containerRegistryImageVersion: "4"
           projectPath: ${{ env.PROJECT_PATH }}
           targetPlatform: ${{ matrix.targetPlatform }}
           buildName: RopeMonster
@@ -64,6 +66,8 @@ jobs:
         if: steps.build.outcome == 'failure'
         uses: game-ci/unity-builder@v4
         with:
+          # GameCI publishes Unity 6000.7 images only as image version 4 (default is 3)
+          containerRegistryImageVersion: "4"
           projectPath: ${{ env.PROJECT_PATH }}
           targetPlatform: ${{ matrix.targetPlatform }}
           buildName: RopeMonster
